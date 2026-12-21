@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KELAS TKJ ONE 26 - Portal Resmi</title>
+    <!-- Memuat Tailwind CSS untuk styling modern dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Memuat Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Memuat Motion (Framer Motion untuk Vanilla JS) -->
+    <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+    <!-- Memuat GSAP & ScrollTrigger untuk animasi judul per kata saat scroll -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi scrollbar halus */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(59, 130, 246, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(59, 130, 246, 0.65);
+        }
+
+        /* Dasar Body: Mode Terang Lembut */
+        body {
+            background-color: #e9eef5;
+            color: #1e293b;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Animasi perpindahan tab */
+        .tab-content {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Animasi Liquid Glass pada Floating Pill Navbar */
+        .liquid-glass-nav {
+            position: relative;
+            background: linear-gradient(
+                135deg,
+                rgba(15, 23, 42, 0.78) 0%,
+                rgba(30, 58, 138, 0.68) 50%,
+                rgba(15, 23, 42, 0.82) 100%
+            );
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow:
+                0 14px 36px -8px rgba(15, 23, 42, 0.4),
+                0 1px 0 0 rgba(255, 255, 255, 0.3) inset;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+        .liquid-glass-nav::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(
+                110deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.05) 25%,
+                rgba(255, 255, 255, 0.22) 50%,
+                rgba(147, 197, 253, 0.14) 65%,
+                transparent 100%
+            );
+            transform: skewX(-20deg);
+            animation: liquidSheen 5.5s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes liquidSheen {
+            0% { left: -120%; }
+            55%, 100% { left: 180%; }
+        }
+        .liquid-glass-nav > * {
+            position: relative;
+            z-index: 1;
+        }
+        .nav-btn-active-glass {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.88), rgba(79, 70, 229, 0.88));
+            box-shadow:
+                0 4px 14px rgba(37, 99, 235, 0.45),
+                0 1px 0 rgba(255, 255, 255, 0.45) inset;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            transform: translateY(-0.5px);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* ================= MICRO ANIMATIONS ================= */
+        .micro-card {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.28s ease;
+        }
+        .micro-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px -10px rgba(30, 58, 138, 0.14);
+            border-color: rgba(59, 130, 246, 0.28);
+        }
+        button, a {
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+        button:active, a:active {
+            transform: scale(0.97);
+        }
+        .float-slow {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0) rotate(6deg); }
+            50% { transform: translateY(-10px) rotate(9deg); }
+        }
+        .micro-card:hover .micro-icon {
+            transform: scale(1.1) rotate(-3deg);
+        }
+        .micro-icon {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Animasi bar progres prestasi saat tab dibuka */
+        #tab-prestasi:not(.hidden) .h-3.rounded-full[style*="width"] {
+            animation: barGrow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+            transform-origin: left center;
+        }
+        @keyframes barGrow {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+        }
+
+        /* Card hover khusus Galeri */
+        .gallery-card {
+            position: relative;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.35s ease;
+        }
+        .gallery-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 34px -12px rgba(30, 58, 138, 0.2);
+            border-color: rgba(59, 130, 246, 0.45);
+        }
+        .gallery-card .gallery-img-wrap {
+            position: relative;
+            overflow: hidden;
+        }
+        .gallery-card img {
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .gallery-card:hover img {
+            transform: scale(1.07);
+        }
+
+        /* ================= GSAP WORD REVEAL ================= */
+        .gsap-word-wrap {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: top;
+            padding-bottom: 0.06em;
+        }
+        .gsap-word {
+            display: inline-block;
+            will-change: transform, opacity;
+        }
+
+        /* ================= PARALLAX LATAR KEDALAMAN ================= */
+        .parallax-bg-stage {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .parallax-layer {
+            position: absolute;
+            will-change: transform;
+        }
+        .parallax-grid-overlay {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(30, 64, 175, 0.09) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(30, 64, 175, 0.09) 1px, transparent 1px);
+            background-size: 48px 48px;
+            -webkit-mask-image: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 75%, transparent 100%);
+            mask-image: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 75%, transparent 100%);
+            pointer-events: none;
+        }
+        .parallax-orb-1 {
+            top: -8%; left: -6%; width: 38vw; height: 38vw; min-width: 240px; min-height: 240px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.14), rgba(59, 130, 246, 0) 70%);
+            filter: blur(28px);
+        }
+        .parallax-orb-2 {
+            top: 28%; right: -8%; width: 42vw; height: 42vw; min-width: 260px; min-height: 260px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.13), rgba(99, 102, 241, 0) 70%);
+            filter: blur(34px);
+        }
+        .parallax-logo-back {
+            top: 16%; right: 4%; width: 22rem; max-width: 45vw; opacity: 0.045;
+        }
+        .parallax-logo-front {
+            bottom: 10%; left: 3%; width: 14rem; max-width: 30vw; opacity: 0.035;
+        }
+
+        /* ================= MODE GELAP (BERSIH TANPA KONFLIK) ================= */
+        body.theme-dark {
+            background-color: #0b1120;
+            color: #e2e8f0;
+        }
+        body.theme-dark header h2,
+        body.theme-dark main h3,
+        body.theme-dark main h4,
+        body.theme-dark main p.font-bold,
+        body.theme-dark main .text-slate-800 {
+            color: #f1f5f9;
+        }
+        body.theme-dark header p,
+        body.theme-dark main .text-slate-500,
+        body.theme-dark main .text-slate-600,
+        body.theme-dark main .text-slate-700 {
+            color: #94a3b8;
+        }
+        body.theme-dark main .bg-white,
+        body.theme-dark header .bg-white {
+            background-color: #1e293b;
+            border-color: #334155;
+        }
+        body.theme-dark main .bg-slate-50,
+        body.theme-dark main .bg-slate-100 {
+            background-color: #0f172a;
+        }
+        body.theme-dark main input,
+        body.theme-dark main select {
+            background-color: #0f172a;
+            border-color: #334155;
+            color: #f1f5f9;
+        }
+        body.theme-dark main table thead tr {
+            background-color: #0f172a;
+            border-color: #334155;
+        }
+        body.theme-dark main table tbody tr:hover {
+            background-color: #334155;
+        }
+        body.theme-dark #tab-struktur .org-surface {
+            background-color: #1e293b;
+            border-color: #475569;
+        }
+        body.theme-dark #tab-struktur .org-node {
+            background-color: #0f172a;
+            border-color: #64748b;
+        }
+        body.theme-dark #tab-struktur .org-line {
+            background-color: #64748b;
+        }
+        body.theme-dark #tab-struktur .text-amber-950,
+        body.theme-dark #tab-struktur .text-amber-900,
+        body.theme-dark #tab-struktur .text-amber-800 {
+            color: #f8fafc;
+        }
+        body.theme-dark .parallax-grid-overlay {
+            background-image:
+                linear-gradient(rgba(34, 211, 238, 0.085) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(34, 211, 238, 0.085) 1px, transparent 1px);
+        }
+        body.theme-dark .parallax-orb-1 {
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.12), rgba(34, 211, 238, 0) 70%);
+        }
+        body.theme-dark .parallax-logo-back,
+        body.theme-dark .parallax-logo-front {
+            opacity: 0.06;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Lapisan Latar Parallax Berkedalaman -->
+    <div id="parallaxStage" class="parallax-bg-stage" aria-hidden="true">
+        <div class="parallax-layer parallax-grid-overlay" data-depth="0.05"></div>
+        <div class="parallax-layer parallax-orb-1" data-depth="0.12"></div>
+        <div class="parallax-layer parallax-orb-2" data-depth="0.2"></div>
+        <div class="parallax-layer parallax-logo-back select-none" data-depth="0.16" data-rotate="-10">
+            <img src="https://imagetourl.cloud/312a5dnrm5ek.png" onerror="replaceWithFallbackLogo(this, 'w-full h-full')" alt="" class="w-full h-full object-contain">
+        </div>
+        <div class="parallax-layer parallax-logo-front select-none" data-depth="0.26" data-rotate="12">
+            <img src="https://imagetourl.cloud/312a5dnrm5ek.png" onerror="replaceWithFallbackLogo(this, 'w-full h-full')" alt="" class="w-full h-full object-contain">
+        </div>
+    </div>
+
+    <!-- Container Utama -->
+    <div class="min-h-screen flex flex-col">
+
+        <!-- Floating Pill Navbar (Liquid Glass) -->
+        <div class="fixed top-4 inset-x-0 z-40 px-4 flex justify-center pointer-events-none">
+            <nav aria-label="Navigasi Utama" class="liquid-glass-nav pointer-events-auto flex items-center gap-1.5 sm:gap-2 text-white px-2.5 py-2 rounded-full max-w-full no-scrollbar">
+                <!-- Logo Mini -->
+                <div class="flex items-center space-x-2 pl-2 pr-3 border-r border-white/15 shrink-0">
+                    <div class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center shadow-md overflow-hidden p-1">
+                        <img src="https://imagetourl.cloud/312a5dnrm5ek.png" onerror="replaceWithFallbackLogo(this, 'w-full h-full')" alt="Logo TKJ ONE" class="w-full h-full object-contain">
+                    </div>
+                    <span class="hidden sm:inline text-xs font-bold tracking-wide whitespace-nowrap">TKJ ONE 26</span>
+                </div>
+
+                <!-- Menu Pill -->
+                <button type="button" onclick="switchTab('beranda')" data-tab="beranda" class="nav-btn nav-btn-active-glass shrink-0 flex items-center space-x-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-300 text-white">
+                    <i class="fa-solid fa-house text-[11px]" aria-hidden="true"></i>
+                    <span>TENTANG</span>
+                </button>
+                <button type="button" onclick="switchTab('struktur')" data-tab="struktur" class="nav-btn shrink-0 flex items-center space-x-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-200 text-slate-200/90 hover:bg-white/15 hover:text-white">
+                    <i class="fa-solid fa-sitemap text-[11px]" aria-hidden="true"></i>
+                    <span>STRUKTUR</span>
+                </button>
+                <button type="button" onclick="switchTab('anggota')" data-tab="anggota" class="nav-btn shrink-0 flex items-center space-x-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-200 text-slate-200/90 hover:bg-white/15 hover:text-white">
+                    <i class="fa-solid fa-users text-[11px]" aria-hidden="true"></i>
+                    <span>ANGGOTA</span>
+                </button>
+                <button type="button" onclick="switchTab('keahlian')" data-tab="keahlian" class="nav-btn shrink-0 flex items-center space-x-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-200 text-slate-200/90 hover:bg-white/15 hover:text-white">
+                    <i class="fa-solid fa-laptop-code text-[11px]" aria-hidden="true"></i>
+                    <span>KEAHLIAN</span>
+                </button>
+                <button type="button" onclick="switchTab('galeri')" data-tab="galeri" class="nav-btn shrink-0 flex items-center space-x-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-200 text-slate-200/90 hover:bg-white/15 hover:text-white">
+                    <i class="fa-solid fa-images text-[11px]" aria-hidden="true"></i>
+                    <span>GALERI</span>
+                </button>
+                <button type="button" onclick="switchTab('prestasi')" data-tab="prestasi" class="nav-btn shrink-0 flex items-center space-x-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-200 text-slate-200/90 hover:bg-white/15 hover:text-white">
+                    <i class="fa-solid fa-trophy text-[11px]" aria-hidden="true"></i>
+                    <span>PRESTASI</span>
+                </button>
+                <button type="button" onclick="switchTab('tahun-ajaran')" data-tab="tahun-ajaran" class="nav-btn shrink-0 flex items-center space-x-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-200 text-slate-200/90 hover:bg-white/15 hover:text-white">
+                    <i class="fa-solid fa-calendar-days text-[11px]" aria-hidden="true"></i>
+                    <span>TAHUN</span>
+                </button>
+                <button type="button" onclick="switchTab('sosial-media')" data-tab="sosial-media" class="nav-btn shrink-0 flex items-center space-x-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-200 text-slate-200/90 hover:bg-white/15 hover:text-white">
+                    <i class="fa-solid fa-share-nodes text-[11px]" aria-hidden="true"></i>
+                    <span>SOSMED</span>
+                </button>
+                <button type="button" onclick="switchTab('uangkas')" data-tab="uangkas" class="nav-btn shrink-0 flex items-center space-x-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-200 text-slate-200/90 hover:bg-white/15 hover:text-white">
+                    <i class="fa-solid fa-wallet text-[11px]" aria-hidden="true"></i>
+                    <span>UANGKAS KELAS</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Konten Utama -->
+        <div class="flex-1 flex flex-col pt-24">
+            <!-- Header Atas Ringkas -->
+            <header class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
+                <div>
+                    <h2 id="pageTitle" class="text-xl sm:text-2xl font-bold text-slate-800 tracking-tight">TENTANG TKJ ONE</h2>
+                    <p id="pageSubtitle" class="text-xs sm:text-sm text-slate-500">Profil, visi, dan informasi umum KELAS TKJ ONE 26</p>
+                </div>
+
+                <div class="flex items-center space-x-2.5 self-start sm:self-auto">
+                    <div class="flex items-center space-x-2 bg-white text-blue-700 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-blue-100 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+                        <span>TA 2026/2027 - Ganjil</span>
+                    </div>
+                    <button type="button" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Ganti Mode Gelap atau Terang" title="Ganti Mode Gelap / Terang" class="p-2.5 rounded-full bg-white text-slate-600 hover:bg-slate-100 transition border border-slate-200 shadow-sm flex items-center justify-center">
+                        <i id="themeIcon" class="fa-solid fa-moon text-sm" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" onclick="showToast('Tidak ada notifikasi baru saat ini.')" aria-label="Lihat Notifikasi" title="Notifikasi" class="relative p-2.5 rounded-full bg-white text-slate-600 hover:bg-slate-100 transition border border-slate-200 shadow-sm">
+                        <i class="fa-regular fa-bell text-sm" aria-hidden="true"></i>
+                        <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-red-500" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Area Konten Halaman -->
+            <main class="flex-1 p-4 sm:p-6 lg:p-8">
+                <div class="max-w-7xl mx-auto">
+
+                    <!-- ================= 1. TAB BERANDA ================= -->
+                    <section id="tab-beranda" class="tab-content space-y-6">
+                        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 p-8 sm:p-10 text-white shadow-lg">
+                            <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+                                <div class="absolute -right-12 -top-12 w-80 sm:w-[420px] h-80 sm:h-[420px] opacity-10 -rotate-12 blur-[1px]">
+                                    <img src="https://imagetourl.cloud/312a5dnrm5ek.png" onerror="replaceWithFallbackLogo(this, 'w-full h-full')" alt="" class="w-full h-full object-contain">
+                                </div>
+                                <div class="absolute -left-16 -bottom-16 w-64 sm:w-80 h-64 sm:h-80 opacity-[0.07] rotate-12">
+                                    <img src="https://imagetourl.cloud/312a5dnrm5ek.png" onerror="replaceWithFallbackLogo(this, 'w-full h-full')" alt="" class="w-full h-full object-contain">
+                                </div>
+                            </div>
+                            <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+                                <div class="max-w-2xl">
+                                    <span class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-semibold mb-4 border border-white/20">
+                                        <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
+                                        <span>Portal Resmi Angkatan 2026</span>
+                                    </span>
+                                    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">TENTANG TKJ ONE</h1>
+                                    <p class="text-blue-100 text-sm sm:text-base leading-relaxed mb-6">
+                                        Selamat datang di pusat informasi <strong>KELAS TKJ ONE 26</strong> — keluarga besar Teknik Komputer dan Jaringan yang aktif, solid, kreatif, dan siap bersaing di era teknologi jaringan modern.
+                                    </p>
+                                    <div class="flex flex-wrap gap-3">
+                                        <button type="button" onclick="switchTab('keahlian')" class="px-5 py-2.5 rounded-xl bg-white text-blue-700 font-bold text-sm hover:bg-blue-50 transition shadow-sm">
+                                            <i class="fa-solid fa-laptop-code mr-2" aria-hidden="true"></i>Lihat Keahlian
+                                        </button>
+                                        <button type="button" onclick="switchTab('struktur')" class="px-5 py-2.5 rounded-xl bg-white/15 text-white border border-white/25 font-semibold text-sm hover:bg-white/25 transition">
+                                            <i class="fa-solid fa-sitemap mr-2" aria-hidden="true"></i>Struktur Kelas
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="shrink-0 w-44 sm:w-56 md:w-64 h-44 sm:h-56 md:h-64 flex items-center justify-center float-slow">
+                                    <img src="https://imagetourl.cloud/312a5dnrm5ek.png" onerror="replaceWithFallbackLogo(this, 'w-full h-full')" alt="Logo KELAS TKJ ONE 26" class="w-full h-full object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.45)]">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                            <div class="micro-card bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex items-center space-x-4">
+                                <div class="micro-icon w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl shrink-0">
+                                    <i class="fa-solid fa-users" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Jumlah Siswa</p>
+                                    <p class="text-2xl font-extrabold text-slate-800">36 Siswa</p>
+                                </div>
+                            </div>
+                            <div class="micro-card bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex items-center space-x-4">
+                                <div class="micro-icon w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl shrink-0">
+                                    <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Bidang Keahlian</p>
+                                    <p class="text-2xl font-extrabold text-slate-800">6 Kompetensi</p>
+                                </div>
+                            </div>
+                            <div class="micro-card bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex items-center space-x-4">
+                                <div class="micro-icon w-14 h-14 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-2xl shrink-0">
+                                    <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Prestasi Kelas</p>
+                                    <p class="text-2xl font-extrabold text-slate-800">25 Penghargaan</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <div class="micro-card bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+                                <div class="flex items-center space-x-3 mb-3">
+                                    <div class="micro-icon w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                                        <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
+                                    </div>
+                                    <h3 class="font-bold text-slate-800 text-lg">Visi KELAS TKJ ONE 26</h3>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Mewujudkan generasi Teknik Komputer dan Jaringan yang unggul dalam teknologi, berkarakter mulia, solid dalam kebersamaan, serta siap berinovasi di dunia kerja maupun pendidikan tinggi.
+                                </p>
+                            </div>
+                            <div class="micro-card bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+                                <div class="flex items-center space-x-3 mb-3">
+                                    <div class="micro-icon w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                                        <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
+                                    </div>
+                                    <h3 class="font-bold text-slate-800 text-lg">Motto Kebanggaan</h3>
+                                </div>
+                                <p class="text-sm text-slate-700 font-semibold italic leading-relaxed">
+                                    "One Class, One Network, One Family — Terhubung dalam Karya, Solid dalam Kebersamaan."
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= 2. TAB UANGKAS KELAS (OTOMATIS) ================= -->
+                    <section id="tab-uangkas" class="tab-content hidden space-y-6">
+                        <!-- Banner Sistem Otomatis -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2.5">
+                                    <h3 class="text-xl font-bold text-slate-800">UANGKAS KELAS PER MINGGU</h3>
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                                        <span>OTOMATIS DARI WEBSITE</span>
+                                    </span>
+                                </div>
+                                <p class="text-sm text-slate-500 mt-1">
+                                    Perhitungan otomatis uang kas per minggu: <strong>Rp 1.000 &times; 36 siswa</strong> (<strong>Rp 36.000/hari</strong> &rarr; <strong>Rp 180.000/minggu</strong> untuk 5 hari).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 4 Kartu Metrik Kas -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+                            <div class="micro-card bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Tarif &times; Siswa</span>
+                                    <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                                        <i class="fa-solid fa-users" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                                <p id="kasDailyAmount" class="text-2xl font-extrabold text-slate-800">Rp 36.000</p>
+                                <p id="kasDailyFormula" class="text-xs text-slate-500 mt-1">Rp 1.000 &times; 36 siswa / hari</p>
+                            </div>
+
+                            <div class="micro-card bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Uang Kas Per Minggu</span>
+                                    <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                                        <i class="fa-solid fa-calendar-week" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                                <p id="kasWeeklyAmount" class="text-2xl font-extrabold text-blue-700">Rp 180.000</p>
+                                <p id="kasWeeklyFormula" class="text-xs text-slate-500 mt-1">Rp 36.000 &times; 5 hari aktif</p>
+                            </div>
+
+                            <div class="micro-card bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Kas Mingguan</span>
+                                    <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                                        <i class="fa-solid fa-sack-dollar" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                                <p id="kasTotalSaldo" class="text-2xl font-extrabold text-emerald-600">Rp 180.000</p>
+                                <p id="kasWeeksCountText" class="text-xs text-slate-500 mt-1">Terakumulasi 1 minggu otomatis</p>
+                            </div>
+
+                            <div class="micro-card bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Siklus Berikutnya</span>
+                                    <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                                        <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                                <p id="kasNextCycleCountdown" class="text-xl font-extrabold text-amber-600">07h 00m 00s</p>
+                                <p id="kasNextCycleDate" class="text-xs text-slate-500 mt-1">Otomatis bertambah +Rp 180.000</p>
+                            </div>
+                        </div>
+
+                        <!-- Tabel Jadwal Otomatis Mingguan (Minggu Ini & Minggu Depan) -->
+                        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                            <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-base">Jadwal Akumulasi Kas Mingguan Otomatis</h4>
+                                    <p class="text-xs text-slate-500 mt-0.5">Menampilkan proyeksi & realisasi otomatis setiap minggu (termasuk minggu-minggu mendatang).</p>
+                                </div>
+                                <span id="kasCurrentWeekLabel" class="px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">
+                                    Minggu Ke-1
+                                </span>
+                            </div>
+
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs uppercase tracking-wider">
+                                            <th class="py-3.5 px-6 font-semibold">Minggu</th>
+                                            <th class="py-3.5 px-6 font-semibold">Rentang Tanggal</th>
+                                            <th class="py-3.5 px-6 font-semibold">Perhitungan</th>
+                                            <th class="py-3.5 px-6 font-semibold">Kas Mingguan</th>
+                                            <th class="py-3.5 px-6 font-semibold">Saldo Kumulatif</th>
+                                            <th class="py-3.5 px-6 font-semibold">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="kasScheduleTableBody" class="divide-y divide-slate-100 text-sm">
+                                        <!-- Diisi otomatis oleh JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= 3. TAB STRUKTUR ORGANISASI ================= -->
+                    <section id="tab-struktur" class="tab-content hidden space-y-6">
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800">STRUKTUR ORGANISASI KELAS</h3>
+                                <p class="text-sm text-slate-500 mt-1">Bagan hierarki kepengurusan KELAS TKJ ONE 26 periode 2026/2027.</p>
+                            </div>
+                            <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold border border-blue-100">
+                                <i class="fa-solid fa-sitemap mr-2" aria-hidden="true"></i>10 Pengurus Aktif
+                            </span>
+                        </div>
+
+                        <p class="text-xs text-slate-500 sm:hidden flex items-center gap-1.5">
+                            <i class="fa-solid fa-arrows-left-right text-blue-500" aria-hidden="true"></i>
+                            <span>Geser bagan ke samping untuk melihat seluruh struktur.</span>
+                        </p>
+
+                        <div class="org-surface bg-[#fffaf2] rounded-3xl p-6 sm:p-10 border-2 border-amber-200/70 shadow-sm overflow-x-auto">
+                            <div class="min-w-[680px] max-w-4xl mx-auto flex flex-col items-center">
+                                <div class="text-center mb-8">
+                                    <h4 class="text-2xl sm:text-3xl font-extrabold text-amber-800 tracking-tight">Struktur Organisasi</h4>
+                                    <div class="inline-block mt-2 px-6 py-1 rounded-full bg-amber-100 border-2 border-amber-700/60 text-amber-900 font-bold text-sm shadow-sm">
+                                        KELAS TKJ ONE 26
+                                    </div>
+                                </div>
+
+                                <div class="org-node w-64 rounded-full bg-[#fef3dc] border-2 border-amber-900/70 px-6 py-3 text-center shadow-sm">
+                                    <p class="font-extrabold text-amber-950 text-sm">Kepala Sekolah</p>
+                                    <p class="text-xs font-semibold text-amber-900 mt-0.5">Bpk Wakhid Risanto, ST., S.Pd., MM</p>
+                                </div>
+                                <div class="org-line w-0.5 h-6 bg-amber-900/70"></div>
+
+                                <div class="org-node w-64 rounded-full bg-[#fef3dc] border-2 border-amber-900/70 px-6 py-3 text-center shadow-sm">
+                                    <p class="font-extrabold text-amber-950 text-sm">Wali Kelas</p>
+                                    <p class="text-xs font-semibold text-amber-900 mt-0.5">Ibu Akmalia, S.Pd</p>
+                                </div>
+                                <div class="org-line w-0.5 h-6 bg-amber-900/70"></div>
+
+                                <div class="org-node w-64 rounded-full bg-[#fef3dc] border-2 border-amber-900/70 px-6 py-3 text-center shadow-sm">
+                                    <p class="font-extrabold text-amber-950 text-sm">Ketua Kelas</p>
+                                    <p class="text-xs font-semibold text-blue-700 mt-0.5">Kevin Azhar</p>
+                                </div>
+                                <div class="org-line w-0.5 h-6 bg-amber-900/70"></div>
+
+                                <div class="org-node relative z-10 w-64 rounded-full bg-[#fef3dc] border-2 border-amber-900/70 px-6 py-3 text-center shadow-sm">
+                                    <p class="font-extrabold text-amber-950 text-sm">Wakil Ketua Kelas</p>
+                                    <p class="text-xs font-semibold text-indigo-700 mt-0.5">Rizki Maulana</p>
+                                </div>
+
+                                <div class="org-line w-0.5 h-6 bg-amber-900/70"></div>
+
+                                <div class="relative w-full max-w-3xl">
+                                    <div class="org-line mx-auto w-[68%] h-0.5 bg-amber-900/70"></div>
+                                    <div class="grid grid-cols-3 items-start">
+                                        <div class="flex flex-col items-center">
+                                            <div class="org-line w-0.5 h-6 bg-amber-900/70"></div>
+                                            <div class="org-node w-52 rounded-3xl bg-[#fef3dc] border-2 border-amber-900/70 px-5 py-3 text-center shadow-sm">
+                                                <p class="font-extrabold text-amber-950 text-sm">Sekretaris</p>
+                                                <p class="text-xs font-semibold text-emerald-700 mt-1">1. Wilda Rahayu</p>
+                                                <p class="text-xs font-semibold text-emerald-700">2. Lutfya Maliha</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex justify-center h-full">
+                                            <div class="org-line w-0.5 h-full min-h-[120px] bg-amber-900/70"></div>
+                                        </div>
+                                        <div class="flex flex-col items-center">
+                                            <div class="org-line w-0.5 h-6 bg-amber-900/70"></div>
+                                            <div class="org-node w-52 rounded-3xl bg-[#fef3dc] border-2 border-amber-900/70 px-5 py-3 text-center shadow-sm">
+                                                <p class="font-extrabold text-amber-950 text-sm">Bendahara</p>
+                                                <p class="text-xs font-semibold text-amber-700 mt-1">1. Andini Fitriani</p>
+                                                <p class="text-xs font-semibold text-amber-700">2. Taskia</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="org-line w-0.5 h-6 bg-amber-900/70"></div>
+
+                                <div class="relative w-full">
+                                    <div class="org-line w-[76%] mx-auto h-0.5 bg-amber-900/70"></div>
+                                    <div class="grid grid-cols-4 gap-4 w-full">
+                                        <div class="flex flex-col items-center">
+                                            <div class="org-line w-0.5 h-7 bg-amber-900/70"></div>
+                                            <div class="org-node w-full rounded-3xl bg-[#fef3dc] border-2 border-amber-900/70 px-3 py-3 text-center shadow-sm">
+                                                <p class="font-extrabold text-amber-950 text-xs">Seksi Kebersihan</p>
+                                                <p class="text-[11px] font-semibold text-cyan-700 mt-0.5">Eka Putra Alamasah</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex flex-col items-center">
+                                            <div class="org-line w-0.5 h-7 bg-amber-900/70"></div>
+                                            <div class="org-node w-full rounded-3xl bg-[#fef3dc] border-2 border-amber-900/70 px-3 py-3 text-center shadow-sm">
+                                                <p class="font-extrabold text-amber-950 text-xs">Seksi Keamanan</p>
+                                                <p class="text-[11px] font-semibold text-rose-700 mt-0.5">Firas Saputra</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex flex-col items-center">
+                                            <div class="org-line w-0.5 h-7 bg-amber-900/70"></div>
+                                            <div class="org-node w-full rounded-3xl bg-[#fef3dc] border-2 border-amber-900/70 px-3 py-3 text-center shadow-sm">
+                                                <p class="font-extrabold text-amber-950 text-xs">Seksi Pendidikan</p>
+                                                <p class="text-[11px] font-semibold text-indigo-700 mt-0.5">Raihan Ahmad Yusuf</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex flex-col items-center">
+                                            <div class="org-line w-0.5 h-7 bg-amber-900/70"></div>
+                                            <div class="org-node w-full rounded-3xl bg-[#fef3dc] border-2 border-amber-900/70 px-3 py-3 text-center shadow-sm">
+                                                <p class="font-extrabold text-amber-950 text-xs">Seksi Keagamaan</p>
+                                                <p class="text-[11px] font-semibold text-teal-700 mt-0.5">Laode Jumaid Dil Awal</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="org-line w-0.5 h-8 bg-amber-900/70"></div>
+
+                                <button type="button" onclick="switchTab('anggota')" class="org-node w-64 rounded-full bg-[#fef3dc] hover:bg-amber-100 border-2 border-amber-900/70 px-6 py-3 text-center shadow-sm transition cursor-pointer">
+                                    <p class="font-extrabold text-amber-950 text-sm">Siswa-Siswi</p>
+                                    <p class="text-xs font-semibold text-amber-800 mt-0.5">KELAS TKJ ONE 26 (36 Siswa)</p>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= 4. TAB ANGGOTA SISWA ================= -->
+                    <section id="tab-anggota" class="tab-content hidden space-y-6">
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800">ANGGOTA SISWA TKJ ONE</h3>
+                                <p class="text-sm text-slate-500 mt-1">Daftar lengkap 36 siswa keluarga besar KELAS TKJ ONE 26.</p>
+                            </div>
+                            <div class="relative w-full sm:w-64">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs" aria-hidden="true"></i>
+                                <input id="searchAnggota" oninput="filterAnggota()" type="text" aria-label="Cari nama atau jabatan siswa" placeholder="Cari nama atau jabatan..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition">
+                            </div>
+                        </div>
+
+                        <div id="anggotaGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                            <!-- Diisi otomatis oleh JavaScript -->
+                        </div>
+                    </section>
+
+                    <!-- ================= 5. TAB KEAHLIAN ================= -->
+                    <section id="tab-keahlian" class="tab-content hidden space-y-6">
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+                            <h3 class="text-xl font-bold text-slate-800">TENTANG KEAHLIAN</h3>
+                            <p class="text-sm text-slate-500 mt-1">Daftar kompetensi utama yang dipelajari di KELAS TKJ ONE 26 (Teknik Komputer dan Jaringan).</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="micro-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm flex flex-col">
+                                <div class="h-2 bg-blue-600"></div>
+                                <div class="p-6 flex-1">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div class="micro-icon w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
+                                            <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+                                        </div>
+                                        <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold">Hardware</span>
+                                    </div>
+                                    <h4 class="text-lg font-bold text-slate-800 mb-2">Perakitan & Perbaikan Komputer</h4>
+                                    <p class="text-sm text-slate-600 leading-relaxed">Merakit PC/laptop, identifikasi komponen (motherboard, prosesor, RAM), serta troubleshooting hardware.</p>
+                                </div>
+                            </div>
+                            <div class="micro-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm flex flex-col">
+                                <div class="h-2 bg-indigo-600"></div>
+                                <div class="p-6 flex-1">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div class="micro-icon w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
+                                            <i class="fa-brands fa-linux" aria-hidden="true"></i>
+                                        </div>
+                                        <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold">OS & Server</span>
+                                    </div>
+                                    <h4 class="text-lg font-bold text-slate-800 mb-2">Sistem Operasi</h4>
+                                    <p class="text-sm text-slate-600 leading-relaxed">Instalasi dan konfigurasi Windows, Linux, dan macOS, termasuk sistem operasi server seperti Windows Server dan Ubuntu Server.</p>
+                                </div>
+                            </div>
+                            <div class="micro-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm flex flex-col">
+                                <div class="h-2 bg-emerald-600"></div>
+                                <div class="p-6 flex-1">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div class="micro-icon w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+                                            <i class="fa-solid fa-network-wired" aria-hidden="true"></i>
+                                        </div>
+                                        <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">Networking</span>
+                                    </div>
+                                    <h4 class="text-lg font-bold text-slate-800 mb-2">Jaringan Komputer</h4>
+                                    <p class="text-sm text-slate-600 leading-relaxed">Desain dan pengelolaan LAN, WAN, dan jaringan nirkabel; konfigurasi router, switch, VLAN, NAT, routing, dan firewall menggunakan Mikrotik dan Cisco.</p>
+                                </div>
+                            </div>
+                            <div class="micro-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm flex flex-col">
+                                <div class="h-2 bg-amber-500"></div>
+                                <div class="p-6 flex-1">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div class="micro-icon w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+                                            <i class="fa-solid fa-server" aria-hidden="true"></i>
+                                        </div>
+                                        <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold">SysAdmin</span>
+                                    </div>
+                                    <h4 class="text-lg font-bold text-slate-800 mb-2">Administrasi Server</h4>
+                                    <p class="text-sm text-slate-600 leading-relaxed">Konfigurasi layanan seperti DHCP, DNS, Web Server, Mail Server, FTP, dan database server.</p>
+                                </div>
+                            </div>
+                            <div class="micro-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm flex flex-col">
+                                <div class="h-2 bg-rose-600"></div>
+                                <div class="p-6 flex-1">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div class="micro-icon w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl">
+                                            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                                        </div>
+                                        <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-semibold">Security</span>
+                                    </div>
+                                    <h4 class="text-lg font-bold text-slate-800 mb-2">Keamanan Jaringan</h4>
+                                    <p class="text-sm text-slate-600 leading-relaxed">Penerapan firewall, enkripsi, VPN, dan proteksi dari ancaman siber.</p>
+                                </div>
+                            </div>
+                            <div class="micro-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm flex flex-col">
+                                <div class="h-2 bg-cyan-600"></div>
+                                <div class="p-6 flex-1">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div class="micro-icon w-12 h-12 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-xl">
+                                            <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+                                        </div>
+                                        <span class="px-3 py-1 rounded-full bg-cyan-50 text-cyan-700 text-xs font-semibold">Telecom & Cloud</span>
+                                    </div>
+                                    <h4 class="text-lg font-bold text-slate-800 mb-2">Teknologi Layanan Jaringan</h4>
+                                    <p class="text-sm text-slate-600 leading-relaxed">Konfigurasi VoIP, fiber optic, dan cloud computing.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= 6. TAB GALERI ================= -->
+                    <section id="tab-galeri" class="tab-content hidden space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800">Galeri Kegiatan & Fasilitas</h3>
+                                <p class="text-sm text-slate-500 mt-1">Dokumentasi momen penting, praktikum siswa, dan lingkungan sekolah.</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-semibold">
+                                <i class="fa-solid fa-camera mr-2" aria-hidden="true"></i> 7 Dokumentasi Terbaru
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="gallery-card group bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                                <div class="gallery-img-wrap aspect-video bg-slate-200">
+                                    <img src="https://imagetourl.cloud/qgmn6104xixq.webp" onerror="this.src='https://placehold.co/600x400/1e3a8a/ffffff?text=Kenangan+Masa+MPLS+2026'" alt="Kenangan Masa MPLS 2026" class="w-full h-full object-cover">
+                                </div>
+                                <div class="p-4">
+                                    <h4 class="font-bold text-slate-800 mt-1 group-hover:text-blue-700 transition-colors">Kenangan Masa MPLS 2026</h4>
+                                    <p class="text-xs text-slate-500 mt-1">Momen awal kebersamaan dan pengenalan lingkungan sekolah.</p>
+                                </div>
+                            </div>
+                            <div class="gallery-card group bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                                <div class="gallery-img-wrap aspect-video bg-slate-200">
+                                    <img src="https://imagetourl.cloud/lo35f7sra5qi.webp" onerror="this.src='https://placehold.co/600x400/065f46/ffffff?text=Hari+Guru+Nasional'" alt="Hari Guru Nasional" class="w-full h-full object-cover">
+                                </div>
+                                <div class="p-4">
+                                    <h4 class="font-bold text-slate-800 mt-1 group-hover:text-emerald-700 transition-colors">Hari Guru Nasional</h4>
+                                    <p class="text-xs text-slate-500 mt-1">Apresiasi dan penghormatan untuk para pendidik tercinta.</p>
+                                </div>
+                            </div>
+                            <div class="gallery-card group bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                                <div class="gallery-img-wrap aspect-video bg-slate-200">
+                                    <img src="https://imagetourl.cloud/kshrflyqufbh.png" onerror="this.src='https://placehold.co/600x400/5b21b6/ffffff?text=Classmeet+Futsal+TKJ+ONE'" alt="Classmeet Futsal TKJ ONE" class="w-full h-full object-cover">
+                                </div>
+                                <div class="p-4">
+                                    <h4 class="font-bold text-slate-800 mt-1 group-hover:text-purple-700 transition-colors">Classmeet Futsal TKJ ONE</h4>
+                                    <p class="text-xs text-slate-500 mt-1">Kekompakan tim futsal kelas di ajang classmeeting tahunan.</p>
+                                </div>
+                            </div>
+                            <div class="gallery-card group bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                                <div class="gallery-img-wrap aspect-video bg-slate-200">
+                                    <img src="https://imagetourl.cloud/kshrflyqufbh.png" onerror="this.src='https://placehold.co/600x400/b45309/ffffff?text=Ranking+Siswa+%26+Siswi'" alt="Ranking Siswa & Siswi" class="w-full h-full object-cover">
+                                </div>
+                                <div class="p-4">
+                                    <h4 class="font-bold text-slate-800 mt-1 group-hover:text-amber-700 transition-colors">Ranking Siswa & Siswi</h4>
+                                    <p class="text-xs text-slate-500 mt-1">Apresiasi pencapaian akademik terbaik semester berjalan.</p>
+                                </div>
+                            </div>
+                            <div class="gallery-card group bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                                <div class="gallery-img-wrap aspect-video bg-slate-200">
+                                    <img src="https://imagetourl.cloud/xqhgkeauugaa.webp" onerror="this.src='https://placehold.co/600x400/be123c/ffffff?text=Kenangan+Ulang+Tahun+Wali+Kelas'" alt="Kenangan Ulang Tahun Wali Kelas" class="w-full h-full object-cover">
+                                </div>
+                                <div class="p-4">
+                                    <h4 class="font-bold text-slate-800 mt-1 group-hover:text-rose-700 transition-colors">Kenangan Ulang Tahun Wali Kelas</h4>
+                                    <p class="text-xs text-slate-500 mt-1">Kejutan hangat dari siswa-siswi untuk wali kelas.</p>
+                                </div>
+                            </div>
+                            <div class="gallery-card group bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                                <div class="gallery-img-wrap aspect-video bg-slate-200">
+                                    <img src="https://imagetourl.cloud/ms53mezay1ga.jpg" onerror="this.src='https://placehold.co/600x400/334155/ffffff?text=Ujian+Praktek+TKJ+ONE'" alt="Ujian Praktek TKJ ONE" class="w-full h-full object-cover">
+                                </div>
+                                <div class="p-4">
+                                    <h4 class="font-bold text-slate-800 mt-1 group-hover:text-blue-700 transition-colors">Ujian Praktek TKJ ONE</h4>
+                                    <p class="text-xs text-slate-500 mt-1">Pelaksanaan praktik jaringan dan konfigurasi perangkat.</p>
+                                </div>
+                            </div>
+                            <div class="gallery-card group bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                                <div class="gallery-img-wrap aspect-video bg-slate-200">
+                                    <img src="https://imagetourl.cloud/dkzlp6x76bad.webp" onerror="this.src='https://placehold.co/600x400/991b1b/ffffff?text=Lomba+17+Agustus+2026'" alt="Lomba 17 Agustus 2026" class="w-full h-full object-cover">
+                                </div>
+                                <div class="p-4">
+                                    <h4 class="font-bold text-slate-800 mt-1 group-hover:text-red-700 transition-colors">Lomba 17 Agustus 2026</h4>
+                                    <p class="text-xs text-slate-500 mt-1">Semarak partisipasi dan kekompakan siswa memeriahkan HUT RI ke-81.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= 7. TAB PRESTASI ================= -->
+                    <section id="tab-prestasi" class="tab-content hidden space-y-6">
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+                            <h3 class="text-xl font-bold text-slate-800">Prestasi & Sertifikasi</h3>
+                            <p class="text-sm text-slate-500 mt-1">Berbagai penghargaan LKS, LKG, dan sertifikasi industri sebagai nilai tambah kompetensi di bidang Teknik Komputer dan Jaringan.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <div class="micro-card bg-white rounded-2xl p-6 border border-slate-100 shadow-sm text-center">
+                                <div class="micro-icon w-16 h-16 mx-auto rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-2xl mb-4">
+                                    <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-800 text-lg mb-2">LKS (Lomba Kompetensi Siswa)</h4>
+                                <p class="text-sm text-slate-500">SMK N1 Banyumas mencatat juara 1 LKS IT/Network Support tingkat Kabupaten Banyumas (2019), serta juara 2 dan 3 pada tahun-tahun sebelumnya (2016–2018).</p>
+                            </div>
+                            <div class="micro-card bg-white rounded-2xl p-6 border border-slate-100 shadow-sm text-center">
+                                <div class="micro-icon w-16 h-16 mx-auto rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mb-4">
+                                    <i class="fa-solid fa-medal" aria-hidden="true"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-800 text-lg mb-2">LKG (Lomba Kompetensi Guru)</h4>
+                                <p class="text-sm text-slate-500">SMK N1 Banyumas juga meraih juara 1 LKG IT/Network Support tingkat Provinsi Jawa Tengah (2014) dan juara IT/Software Application tingkat kabupaten (2013, 2015).</p>
+                            </div>
+                            <div class="micro-card bg-white rounded-2xl p-6 border border-slate-100 shadow-sm text-center">
+                                <div class="micro-icon w-16 h-16 mx-auto rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mb-4">
+                                    <i class="fa-solid fa-award" aria-hidden="true"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-800 text-lg mb-2">Sertifikasi Industri</h4>
+                                <p class="text-sm text-slate-500">Sertifikasi seperti MTCNA (MikroTik), CCNA (Cisco), LPIC (Linux), dan CompTIA menjadi nilai tambah dalam persaingan kerja.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-5">Rekapitulasi Prestasi Berdasarkan Tingkat</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-sm font-medium mb-1.5">
+                                        <span class="text-slate-700">Tingkat Kabupaten / Kota</span>
+                                        <span class="text-blue-600 font-bold">14 Penghargaan</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                                        <div class="bg-blue-600 h-3 rounded-full" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-sm font-medium mb-1.5">
+                                        <span class="text-slate-700">Tingkat Provinsi</span>
+                                        <span class="text-emerald-600 font-bold">8 Penghargaan</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                                        <div class="bg-emerald-500 h-3 rounded-full" style="width: 50%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-sm font-medium mb-1.5">
+                                        <span class="text-slate-700">Tingkat Nasional</span>
+                                        <span class="text-amber-600 font-bold">3 Penghargaan</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                                        <div class="bg-amber-500 h-3 rounded-full" style="width: 25%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= 8. TAB TAHUN AJARAN ================= -->
+                    <section id="tab-tahun-ajaran" class="tab-content hidden space-y-6">
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800">Kalender Tahun Ajaran</h3>
+                                <p class="text-sm text-slate-500 mt-1">Riwayat dan jadwal aktif kegiatan belajar mengajar sekolah.</p>
+                            </div>
+                            <span class="px-4 py-2 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+                                Aktif: 2026 / 2027
+                            </span>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs uppercase tracking-wider">
+                                            <th class="py-4 px-6 font-semibold">Tahun Ajaran</th>
+                                            <th class="py-4 px-6 font-semibold">Semester</th>
+                                            <th class="py-4 px-6 font-semibold">Periode Pelaksanaan</th>
+                                            <th class="py-4 px-6 font-semibold">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100 text-sm">
+                                        <tr class="hover:bg-slate-50 transition">
+                                            <td class="py-4 px-6 font-bold text-slate-800">2026 / 2027</td>
+                                            <td class="py-4 px-6 text-slate-600">Ganjil</td>
+                                            <td class="py-4 px-6 text-slate-600">Juli 2026 – Desember 2026</td>
+                                            <td class="py-4 px-6">
+                                                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-semibold">Aktif Berjalan</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50 transition">
+                                            <td class="py-4 px-6 font-bold text-slate-800">2026 / 2027</td>
+                                            <td class="py-4 px-6 text-slate-600">Genap</td>
+                                            <td class="py-4 px-6 text-slate-600">Januari 2027 – Juni 2027</td>
+                                            <td class="py-4 px-6">
+                                                <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold">Akan Datang</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50 transition">
+                                            <td class="py-4 px-6 font-semibold text-slate-700">2025 / 2026</td>
+                                            <td class="py-4 px-6 text-slate-600">Genap</td>
+                                            <td class="py-4 px-6 text-slate-600">Januari 2026 – Juni 2026</td>
+                                            <td class="py-4 px-6">
+                                                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">Selesai</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50 transition">
+                                            <td class="py-4 px-6 font-semibold text-slate-700">2025 / 2026</td>
+                                            <td class="py-4 px-6 text-slate-600">Ganjil</td>
+                                            <td class="py-4 px-6 text-slate-600">Juli 2025 – Desember 2025</td>
+                                            <td class="py-4 px-6">
+                                                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">Selesai</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ================= 9. TAB SOSIAL MEDIA ================= -->
+                    <section id="tab-sosial-media" class="tab-content hidden space-y-6">
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+                            <h3 class="text-xl font-bold text-slate-800">Kanal Sosial Media Resmi</h3>
+                            <p class="text-sm text-slate-500 mt-1">Ikuti aktivitas, berita terbaru, dan karya siswa kami melalui platform media sosial resmi berikut.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <a href="https://www.instagram.com/classx.tkj.one/" target="_blank" rel="noopener noreferrer" class="micro-card group bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col items-center text-center">
+                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 text-white flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition">
+                                    <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-800 text-lg">Instagram</h4>
+                                <p class="text-xs text-slate-500 mt-1 mb-4">@classx.tkj.one</p>
+                                <span class="px-4 py-1.5 rounded-full bg-pink-50 text-pink-600 text-xs font-semibold">12.4K Pengikut</span>
+                            </a>
+
+                            <a href="https://wa.me/6289688294203" target="_blank" rel="noopener noreferrer" class="micro-card group bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col items-center text-center">
+                                <div class="w-16 h-16 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition">
+                                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-800 text-lg">WhatsApp</h4>
+                                <p class="text-xs text-slate-500 mt-1 mb-4">089688294203</p>
+                                <span class="px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-600 text-xs font-semibold">Chat Admin Kelas</span>
+                            </a>
+
+                            <a href="mailto:tkjone2026@gmail.com" onclick="showToast('Membuka email ke tkjone2026@gmail.com')" class="micro-card group bg-white rounded-2xl p-6 border border-slate-100 shadow-sm flex flex-col items-center text-center">
+                                <div class="w-16 h-16 rounded-2xl bg-red-600 text-white flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-800 text-lg">Gmail</h4>
+                                <p class="text-xs text-slate-500 mt-1 mb-4">tkjone2026@gmail.com</p>
+                                <span class="px-4 py-1.5 rounded-full bg-red-50 text-red-600 text-xs font-semibold">Kirim Email Resmi</span>
+                            </a>
+                        </div>
+                    </section>
+
+                </div>
+            </main>
+
+            <!-- ================= CTA BANNER ================= -->
+            <section class="w-full bg-gradient-to-r from-[#102d63] via-[#174393] to-[#1e5bd4] text-white py-16 px-4 sm:px-6 lg:px-8 text-center mt-8">
+                <div class="max-w-3xl mx-auto">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-3">Bergabunglah Bersama Kami</h2>
+                    <p class="text-blue-100 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
+                        Raih masa depan cerah bersama keluarga besar Teknik Komputer dan Jaringan di <strong>KELAS TKJ ONE 26</strong>.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button type="button" onclick="switchTab('uangkas')" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-sm shadow-lg transition">
+                            <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+                            <span>Cek Uangkas Otomatis</span>
+                        </button>
+                        <button type="button" onclick="switchTab('sosial-media')" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-amber-500 hover:bg-amber-400 text-white font-bold text-sm shadow-lg transition">
+                            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                            <span>Hubungi Kami</span>
+                        </button>
+                        <button type="button" onclick="switchTab('keahlian')" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-sm backdrop-blur-sm transition">
+                            <i class="fa-solid fa-list-ul" aria-hidden="true"></i>
+                            <span>Lihat Program Keahlian</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= FOOTER 3 KOLOM ================= -->
+            <footer class="w-full bg-[#0f172a] text-slate-300 pt-14 pb-8 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-7xl mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
+                        <div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-white/10 border border-white/15 flex items-center justify-center p-1.5 shadow shrink-0 overflow-hidden">
+                                    <img src="https://imagetourl.cloud/312a5dnrm5ek.png" onerror="replaceWithFallbackLogo(this, 'w-full h-full')" alt="Logo TKJ ONE" class="w-full h-full object-contain">
+                                </div>
+                                <div>
+                                    <h3 class="text-white font-bold text-base leading-tight">KELAS TKJ ONE 26</h3>
+                                    <p class="text-xs text-slate-400">Teknik Komputer & Jaringan</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-400 leading-relaxed mb-5">
+                                Jl. Raya Jakarta Km. 3 Pakupatan, Kec. Cipocok Jaya, Kota Serang, Banten 42124
+                            </p>
+                            <div class="flex items-center gap-2.5">
+                                <a href="mailto:tkjone2026@gmail.com" onclick="showToast('Membuka email ke tkjone2026@gmail.com')" aria-label="Kirim Email ke KELAS TKJ ONE 26" title="Gmail: tkjone2026@gmail.com" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-red-600 text-slate-300 hover:text-white flex items-center justify-center text-sm transition">
+                                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                                </a>
+                                <a href="https://www.instagram.com/classx.tkj.one/" target="_blank" rel="noopener noreferrer" aria-label="Instagram KELAS TKJ ONE 26" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-pink-600 text-slate-300 hover:text-white flex items-center justify-center text-sm transition">
+                                    <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                                </a>
+                                <a href="https://wa.me/6289688294203" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp KELAS TKJ ONE 26" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-emerald-500 text-slate-300 hover:text-white flex items-center justify-center text-sm transition">
+                                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="md:pl-12">
+                            <h4 class="text-white font-bold text-sm mb-4">Menu Cepat</h4>
+                            <ul class="space-y-2.5 text-xs text-slate-400">
+                                <li><button type="button" onclick="switchTab('beranda')" class="hover:text-white transition">Beranda</button></li>
+                                <li><button type="button" onclick="switchTab('struktur')" class="hover:text-white transition">Struktur Organisasi</button></li>
+                                <li><button type="button" onclick="switchTab('anggota')" class="hover:text-white transition">Anggota Siswa TKJ ONE</button></li>
+                                <li><button type="button" onclick="switchTab('keahlian')" class="hover:text-white transition">Program Keahlian</button></li>
+                                <li><button type="button" onclick="switchTab('galeri')" class="hover:text-white transition">Kenangan Galeri</button></li>
+                                <li><button type="button" onclick="switchTab('prestasi')" class="hover:text-white transition">Prestasi Siswa</button></li>
+                                <li><button type="button" onclick="switchTab('tahun-ajaran')" class="hover:text-white transition">Tahun Ajaran</button></li>
+                                <li><button type="button" onclick="switchTab('sosial-media')" class="hover:text-white transition">Sosial Media</button></li>
+                                <li><button type="button" onclick="switchTab('uangkas')" class="hover:text-white transition">Uangkas Kelas</button></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="text-white font-bold text-sm mb-4">Kontak Kami</h4>
+                            <ul class="space-y-3 text-xs text-slate-400">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-location-dot text-amber-500 mt-0.5 shrink-0" aria-hidden="true"></i>
+                                    <span>Jl. Raya Jakarta Km. 3 Pakupatan, Kec. Cipocok Jaya, Kota Serang, Banten 42124</span>
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <i class="fa-solid fa-phone text-amber-500 shrink-0" aria-hidden="true"></i>
+                                    <span>089688294203</span>
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <i class="fa-solid fa-envelope text-amber-500 shrink-0" aria-hidden="true"></i>
+                                    <span>tkjone2026@gmail.com</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 text-center text-xs text-slate-500">
+                        &copy; 2026 KELAS TKJ ONE 26. All rights reserved.
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Tombol WhatsApp Mengambang -->
+    <a href="https://wa.me/6289688294203" target="_blank" rel="noopener noreferrer" aria-label="Hubungi admin kelas via WhatsApp" title="Hubungi via WhatsApp" class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl flex items-center justify-center text-2xl transition hover:scale-110">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <!-- Notifikasi Toast -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-20 right-5 z-50 pointer-events-none transform translate-y-6 opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center space-x-3 text-sm max-w-[calc(100vw-2.5rem)]">
+        <i class="fa-solid fa-circle-info text-blue-400" aria-hidden="true"></i>
+        <span id="toastMessage">Pesan notifikasi</span>
+    </div>
+
+    <script>
+        const pageMeta = {
+            'beranda': { title: 'TENTANG TKJ ONE', subtitle: 'Profil, visi, dan informasi umum KELAS TKJ ONE 26' },
+            'uangkas': { title: 'UANGKAS KELAS', subtitle: 'Sistem kas otomatis harian & mingguan (1k/orang/hari = 180k/minggu)' },
+            'struktur': { title: 'STRUKTUR ORGANISASI', subtitle: 'Susunan kepengurusan inti KELAS TKJ ONE 26' },
+            'anggota': { title: 'ANGGOTA SISWA TKJ ONE', subtitle: 'Daftar lengkap 36 siswa KELAS TKJ ONE 26' },
+            'keahlian': { title: 'TENTANG KEAHLIAN', subtitle: 'Program studi dan kompetensi unggulan sekolah' },
+            'galeri': { title: 'KENANGAN GALERI', subtitle: 'Dokumentasi kegiatan, prestasi, dan fasilitas' },
+            'prestasi': { title: 'PRESTASI SISWA', subtitle: 'Penghargaan dan pencapaian membanggakan siswa KELAS TKJ ONE 26' },
+            'tahun-ajaran': { title: 'TAHUN AJARAN', subtitle: 'Kalender akademik & periode aktif sekolah' },
+            'sosial-media': { title: 'SOSIAL MEDIA', subtitle: 'Terhubung dengan kanal resmi sekolah kami' }
+        };
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.getAttribute('data-tab') === tabId) {
+                    btn.className = 'nav-btn nav-btn-active-glass shrink-0 flex items-center space-x-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-300 text-white';
+                } else {
+                    btn.className = 'nav-btn shrink-0 flex items-center space-x-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-300 text-slate-200/90 hover:bg-white/15 hover:text-white border border-transparent';
+                }
+            });
+
+            if (pageMeta[tabId]) {
+                document.getElementById('pageTitle').textContent = pageMeta[tabId].title;
+                document.getElementById('pageSubtitle').textContent = pageMeta[tabId].subtitle;
+            }
+
+            if (tabId === 'uangkas') {
+                renderUangkasDashboard();
+            }
+
+            if (typeof animateCardsInTab === 'function') animateCardsInTab(tabId);
+            if (typeof initGsapHeadings === 'function') {
+                setTimeout(() => {
+                    initGsapHeadings(tabId);
+                    if (window.ScrollTrigger) ScrollTrigger.refresh();
+                }, 60);
+            }
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+
+            toast.classList.remove('translate-y-6', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-6', 'opacity-0');
+            }, 3000);
+        }
+
+        // Fallback SVG logo bawaan agar logo selalu tampil di Chrome saat di-deploy
+        function replaceWithFallbackLogo(imgEl, sizeClasses = 'w-full h-full') {
+            if (!imgEl || !imgEl.parentNode) return;
+            if (imgEl.dataset.fallbackApplied === '1') return;
+            imgEl.dataset.fallbackApplied = '1';
+
+            const svgNS = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(svgNS, 'svg');
+            svg.setAttribute('viewBox', '0 0 120 120');
+            svg.setAttribute('class', sizeClasses);
+            svg.setAttribute('role', 'img');
+            svg.setAttribute('aria-label', imgEl.alt || 'Logo KELAS TKJ ONE 26');
+
+            svg.innerHTML = `
+                <defs>
+                    <linearGradient id="tkjBadgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#38bdf8" />
+                        <stop offset="55%" stop-color="#2563eb" />
+                        <stop offset="100%" stop-color="#4f46e5" />
+                    </linearGradient>
+                </defs>
+                <circle cx="60" cy="60" r="54" fill="url(#tkjBadgeGrad)" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3" />
+                <circle cx="60" cy="60" r="44" fill="none" stroke="#bae6fd" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 3" />
+                <circle cx="60" cy="24" r="4" fill="#ffffff" />
+                <circle cx="91" cy="78" r="4" fill="#ffffff" />
+                <circle cx="29" cy="78" r="4" fill="#ffffff" />
+                <line x1="60" y1="28" x2="60" y2="42" stroke="#ffffff" stroke-width="2" stroke-opacity="0.7" />
+                <line x1="87" y1="76" x2="74" y2="68" stroke="#ffffff" stroke-width="2" stroke-opacity="0.7" />
+                <line x1="33" y1="76" x2="46" y2="68" stroke="#ffffff" stroke-width="2" stroke-opacity="0.7" />
+                <text x="60" y="57" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="22" letter-spacing="1">TKJ</text>
+                <text x="60" y="76" text-anchor="middle" fill="#e0f2fe" font-family="Inter, sans-serif" font-weight="700" font-size="13" letter-spacing="1.5">ONE 26</text>
+            `;
+
+            imgEl.parentNode.replaceChild(svg, imgEl);
+        }
+
+        // ================= SISTEM UANGKAS OTOMATIS =================
+        // Rumus: Rp 1.000 * 36 siswa = Rp 36.000/hari; 5 hari = Rp 180.000/minggu
+        const KAS_STORAGE_KEY = 'tkj_one_26_uangkas_auto_v3';
+
+        function getDefaultStartDateISO() {
+            const now = new Date();
+            const day = now.getDay();
+            const diffToMonday = (day === 0) ? -6 : 1 - day;
+            const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday);
+            const yyyy = monday.getFullYear();
+            const mm = String(monday.getMonth() + 1).padStart(2, '0');
+            const dd = String(monday.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        let kasState = {
+            tarifHarian: 1000,
+            jumlahSiswa: 36,
+            hariPerMinggu: 5,
+            startDate: getDefaultStartDateISO()
+        };
+
+        function loadKasState() {
+            try {
+                const raw = localStorage.getItem(KAS_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    kasState = {
+                        tarifHarian: 1000,
+                        jumlahSiswa: 36,
+                        hariPerMinggu: 5,
+                        startDate: parsed.startDate || getDefaultStartDateISO()
+                    };
+                }
+            } catch (err) {
+                console.error('Gagal memuat state uangkas:', err);
+            }
+        }
+
+        function saveKasState() {
+            try {
+                localStorage.setItem(KAS_STORAGE_KEY, JSON.stringify(kasState));
+            } catch (err) {
+                console.error('Gagal menyimpan state uangkas:', err);
+            }
+        }
+
+        function formatRupiah(num) {
+            const safeNum = Math.round(Number(num) || 0);
+            return 'Rp ' + safeNum.toLocaleString('id-ID');
+        }
+
+        function formatShortDate(dateObj) {
+            return dateObj.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+        }
+
+        function parseStartDate() {
+            const parts = (kasState.startDate || '').split('-');
+            if (parts.length === 3) {
+                const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 0, 0, 0, 0);
+                if (!Number.isNaN(d.getTime())) return d;
+            }
+            const fallback = new Date();
+            fallback.setHours(0, 0, 0, 0);
+            return fallback;
+        }
+
+        function getAutoCalculation(now = new Date()) {
+            const dailyKas = kasState.tarifHarian * kasState.jumlahSiswa; // Rp 1.000 * 36 = Rp 36.000
+            const weeklyKas = dailyKas * kasState.hariPerMinggu; // Rp 36.000 * 5 = Rp 180.000
+
+            const start = parseStartDate();
+            const msPerWeek = 7 * 24 * 60 * 60 * 1000;
+            const elapsedMs = Math.max(0, now.getTime() - start.getTime());
+
+            const activeWeeks = Math.max(1, Math.floor(elapsedMs / msPerWeek) + 1);
+            const totalGrossKas = activeWeeks * weeklyKas;
+            const nextBoundaryTime = start.getTime() + (activeWeeks * msPerWeek);
+            const remainingMs = Math.max(0, nextBoundaryTime - now.getTime());
+
+            return {
+                dailyKas,
+                weeklyKas,
+                activeWeeks,
+                totalGrossKas,
+                remainingMs,
+                start
+            };
+        }
+
+        function formatDuration(ms) {
+            const totalSeconds = Math.floor(ms / 1000);
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+            const pad = (n) => String(n).padStart(2, '0');
+            return `${pad(days)}h ${pad(hours)}m ${pad(minutes)}s`;
+        }
+
+        function renderScheduleTable(calc) {
+            const tbody = document.getElementById('kasScheduleTableBody');
+            const weekBadge = document.getElementById('kasCurrentWeekLabel');
+            if (weekBadge) {
+                weekBadge.textContent = `Minggu Ke-${calc.activeWeeks} Aktif`;
+            }
+            if (!tbody) return;
+
+            const totalRows = Math.max(4, calc.activeWeeks + 2);
+            const msPerWeek = 7 * 24 * 60 * 60 * 1000;
+            const msPerDay = 24 * 60 * 60 * 1000;
+            let rowsHtml = '';
+
+            for (let w = 1; w <= totalRows; w++) {
+                const weekStart = new Date(calc.start.getTime() + (w - 1) * msPerWeek);
+                const weekEnd = new Date(weekStart.getTime() + ((kasState.hariPerMinggu - 1) * msPerDay));
+                const cumulative = w * calc.weeklyKas;
+
+                let statusBadge = '';
+                if (w < calc.activeWeeks) {
+                    statusBadge = '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-semibold">Terkumpul</span>';
+                } else if (w === calc.activeWeeks) {
+                    statusBadge = '<span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">Minggu Ini (Otomatis)</span>';
+                } else {
+                    statusBadge = '<span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">Minggu Depan (Otomatis)</span>';
+                }
+
+                rowsHtml += `
+                    <tr class="hover:bg-slate-50 transition ${w === calc.activeWeeks ? 'bg-blue-50/40' : ''}">
+                        <td class="py-3.5 px-6 font-bold text-slate-800">Minggu Ke-${w}</td>
+                        <td class="py-3.5 px-6 text-slate-600 text-xs sm:text-sm">${formatShortDate(weekStart)} – ${formatShortDate(weekEnd)}</td>
+                        <td class="py-3.5 px-6 text-slate-500 text-xs">${formatRupiah(kasState.tarifHarian)} &times; ${kasState.jumlahSiswa} siswa &times; ${kasState.hariPerMinggu} hari</td>
+                        <td class="py-3.5 px-6 font-bold text-blue-700">${formatRupiah(calc.weeklyKas)}</td>
+                        <td class="py-3.5 px-6 font-extrabold text-emerald-600">${formatRupiah(cumulative)}</td>
+                        <td class="py-3.5 px-6">${statusBadge}</td>
+                    </tr>
+                `;
+            }
+
+            tbody.innerHTML = rowsHtml;
+        }
+
+        function renderUangkasDashboard() {
+            const calc = getAutoCalculation(new Date());
+
+            const dailyEl = document.getElementById('kasDailyAmount');
+            const dailyFormulaEl = document.getElementById('kasDailyFormula');
+            const weeklyEl = document.getElementById('kasWeeklyAmount');
+            const weeklyFormulaEl = document.getElementById('kasWeeklyFormula');
+            const totalSaldoEl = document.getElementById('kasTotalSaldo');
+            const weeksTextEl = document.getElementById('kasWeeksCountText');
+            const countdownEl = document.getElementById('kasNextCycleCountdown');
+            const nextCycleDateEl = document.getElementById('kasNextCycleDate');
+
+            if (dailyEl) dailyEl.textContent = formatRupiah(calc.dailyKas);
+            if (dailyFormulaEl) dailyFormulaEl.textContent = `${formatRupiah(kasState.tarifHarian)} × ${kasState.jumlahSiswa} siswa / hari`;
+            if (weeklyEl) weeklyEl.textContent = formatRupiah(calc.weeklyKas);
+            if (weeklyFormulaEl) weeklyFormulaEl.textContent = `${formatRupiah(calc.dailyKas)} × ${kasState.hariPerMinggu} hari aktif`;
+            if (totalSaldoEl) totalSaldoEl.textContent = formatRupiah(calc.totalGrossKas);
+            if (weeksTextEl) weeksTextEl.textContent = `Terakumulasi ${calc.activeWeeks} minggu otomatis`;
+            if (countdownEl) countdownEl.textContent = formatDuration(calc.remainingMs);
+
+            const nextWeekDate = new Date(calc.start.getTime() + (calc.activeWeeks * 7 * 24 * 60 * 60 * 1000));
+            if (nextCycleDateEl) {
+                nextCycleDateEl.textContent = `Berikutnya: ${formatShortDate(nextWeekDate)} (+${formatRupiah(calc.weeklyKas)})`;
+            }
+
+            renderScheduleTable(calc);
+        }
+
+        // ================= DATA ANGGOTA SISWA =================
+        const peranKhusus = {
+            'Kevin Azhar': { peran: 'Ketua Kelas', warna: 'bg-blue-600' },
+            'Rizki Maulana': { peran: 'Wakil Ketua', warna: 'bg-indigo-600' },
+            'Wilda Rahayu': { peran: 'Sekretaris 1', warna: 'bg-emerald-600' },
+            'Lutfya Maliha': { peran: 'Sekretaris 2', warna: 'bg-emerald-500' },
+            'Andini Fitriani': { peran: 'Bendahara 1', warna: 'bg-amber-500' },
+            'Taskia': { peran: 'Bendahara 2', warna: 'bg-amber-600' },
+            'Eka Putra Alamasah': { peran: 'Seksi Kebersihan', warna: 'bg-cyan-600' },
+            'Firas Saputra': { peran: 'Seksi Keamanan', warna: 'bg-rose-600' },
+            'Raihan Ahmad Yusuf': { peran: 'Seksi Pendidikan', warna: 'bg-indigo-500' },
+            'Laode Jumaid Dil Awal': { peran: 'Seksi Keagamaan', warna: 'bg-teal-600' }
+        };
+
+        const paletWarna = [
+            'bg-blue-600', 'bg-indigo-600', 'bg-emerald-600', 'bg-cyan-600',
+            'bg-sky-600', 'bg-violet-600', 'bg-teal-600', 'bg-slate-700'
+        ];
+
+        const daftarNamaSiswa = [
+            'Ahmadul Baydowi', 'Andini Fitriani', 'Arya Suyatna', 'Bara Adyla',
+            'Bayu Saputra', 'Cahya Nurohman', 'Dhefa Saputra', 'Diah Asifah',
+            'Dias Rahman', 'Dzaky Maulana', 'Eka Putra Alamasah', 'Fiqri Dinsyah Ramadhan',
+            'Firas Saputra', 'Hafi Saputra', 'Halimatis Syadiah', 'Hamdan',
+            'Ibnu Anvary', 'Kevin Azhar', 'Laode Jumaid Dil Awal', 'Lutfya Maliha',
+            'Miftahurrohman', 'Moh Fikri', 'Muhamad Fawwaz', 'Muhamad Isa',
+            'Muhamad Prasetyo', 'Muhamad Raditya', 'Muhamad Zaki', 'Muhamad Fadlan',
+            'Nahrifa Arkha', 'Rafa Ramadan', 'Raihan Ahmad Yusuf', 'Rizki Maulana',
+            'Taskia', 'Wilda Rahayu', 'Wiradani', 'Zulkifli'
+        ];
+
+        const anggotaSiswa = daftarNamaSiswa.map((nama, i) => {
+            const info = peranKhusus[nama];
+            return {
+                nama,
+                peran: info ? info.peran : 'Anggota Kelas',
+                warna: info ? info.warna : paletWarna[i % paletWarna.length]
+            };
+        });
+
+        function renderAnggota(list) {
+            const grid = document.getElementById('anggotaGrid');
+            if (!grid) return;
+            grid.innerHTML = list.map(s => {
+                const inisial = s.nama.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+                return `
+                    <div class="micro-card bg-white rounded-2xl p-4 border border-slate-100 shadow-sm flex items-center gap-3.5">
+                        <div class="micro-icon w-11 h-11 rounded-full ${s.warna} text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-sm" aria-hidden="true">
+                            ${inisial}
+                        </div>
+                        <div class="min-w-0">
+                            <p class="font-bold text-slate-800 text-sm truncate">${s.nama}</p>
+                            <p class="text-[11px] font-semibold text-blue-600 truncate">${s.peran}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterAnggota() {
+            const q = document.getElementById('searchAnggota').value.toLowerCase();
+            const filtered = anggotaSiswa.filter(s =>
+                s.nama.toLowerCase().includes(q) || s.peran.toLowerCase().includes(q)
+            );
+            renderAnggota(filtered);
+            if (typeof animateAnggotaCards === 'function') animateAnggotaCards();
+        }
+
+        renderAnggota(anggotaSiswa);
+
+        // ================= ANIMASI MOTION =================
+        const { animate, stagger, hover, press } = window.Motion || {};
+        const cardSelector = '.micro-card, .gallery-card, #tab-struktur .org-node';
+
+        function animateCardsInTab(tabId) {
+            if (!animate || !stagger) return;
+            const tabEl = document.getElementById('tab-' + tabId);
+            if (!tabEl) return;
+            const cards = tabEl.querySelectorAll(cardSelector);
+            if (cards.length > 0) {
+                animate(
+                    cards,
+                    { opacity: [0, 1], y: [20, 0], scale: [0.97, 1] },
+                    { duration: 0.42, delay: stagger(0.04, { startDelay: 0.03 }), ease: [0.22, 1, 0.36, 1] }
+                );
+            }
+        }
+
+        function animateAnggotaCards() {
+            if (!animate || !stagger) return;
+            const cards = document.querySelectorAll('#anggotaGrid > div');
+            if (cards.length > 0) {
+                animate(
+                    cards,
+                    { opacity: [0, 1], y: [12, 0], scale: [0.96, 1] },
+                    { duration: 0.3, delay: stagger(0.02), ease: [0.22, 1, 0.36, 1] }
+                );
+            }
+        }
+
+        function bindMotionInteractions() {
+            if (!animate || !hover || !press) return;
+            document.querySelectorAll(cardSelector).forEach((card) => {
+                if (card.dataset.motionBound) return;
+                card.dataset.motionBound = '1';
+                hover(card, (el) => {
+                    animate(el, { y: -5, scale: 1.015 }, { duration: 0.2, ease: [0.22, 1, 0.36, 1] });
+                    return () => animate(el, { y: 0, scale: 1 }, { duration: 0.2, ease: [0.22, 1, 0.36, 1] });
+                });
+                press(card, (el) => {
+                    animate(el, { scale: 0.98 }, { duration: 0.1 });
+                    return () => animate(el, { scale: 1.015 }, { duration: 0.14 });
+                });
+            });
+        }
+
+        // ================= PARALLAX LATAR =================
+        function initParallaxBackground() {
+            const layers = document.querySelectorAll('#parallaxStage .parallax-layer');
+            if (!layers.length) return;
+
+            let targetScrollY = window.scrollY || 0;
+            let currentScrollY = targetScrollY;
+            let pointerX = 0;
+            let smoothX = 0;
+
+            window.addEventListener('scroll', () => { targetScrollY = window.scrollY || 0; }, { passive: true });
+            window.addEventListener('pointermove', (e) => {
+                if (e.pointerType === 'mouse') {
+                    pointerX = ((e.clientX / window.innerWidth) - 0.5) * 24;
+                }
+            }, { passive: true });
+
+            function renderParallax() {
+                currentScrollY += (targetScrollY - currentScrollY) * 0.08;
+                smoothX += (pointerX - smoothX) * 0.06;
+
+                layers.forEach((layer) => {
+                    const depth = parseFloat(layer.getAttribute('data-depth') || '0.15');
+                    const baseRotate = parseFloat(layer.getAttribute('data-rotate') || '0');
+                    const offsetY = -(currentScrollY * depth);
+                    const offsetX = smoothX * (depth * 4);
+                    const tilt = baseRotate + (currentScrollY * depth * 0.02);
+                    layer.style.transform = `translate3d(${offsetX.toFixed(2)}px, ${offsetY.toFixed(2)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
+                });
+
+                requestAnimationFrame(renderParallax);
+            }
+            requestAnimationFrame(renderParallax);
+        }
+
+        // ================= TEMA GELAP / TERANG =================
+        function applySavedTheme() {
+            const savedTheme = localStorage.getItem('tkj-theme');
+            const icon = document.getElementById('themeIcon');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('theme-dark');
+                if (icon) icon.className = 'fa-solid fa-sun text-sm text-amber-400';
+            } else {
+                document.body.classList.remove('theme-dark');
+                if (icon) icon.className = 'fa-solid fa-moon text-sm';
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.body.classList.toggle('theme-dark');
+            const icon = document.getElementById('themeIcon');
+            localStorage.setItem('tkj-theme', isDark ? 'dark' : 'light');
+            if (icon) {
+                icon.className = isDark
+                    ? 'fa-solid fa-sun text-sm text-amber-400'
+                    : 'fa-solid fa-moon text-sm';
+            }
+            showToast(isDark ? 'Mode Gelap diaktifkan' : 'Mode Terang diaktifkan');
+        }
+
+        // ================= GSAP + SCROLLTRIGGER =================
+        if (window.gsap && window.ScrollTrigger) {
+            gsap.registerPlugin(ScrollTrigger);
+        }
+
+        function splitHeadingIntoWords(el) {
+            if (!el || el.dataset.gsapSplit === '1') return;
+            const text = el.textContent.trim();
+            if (!text) return;
+            el.dataset.gsapSplit = '1';
+            el.innerHTML = text.split(/\s+/)
+                .map(word => `<span class="gsap-word-wrap"><span class="gsap-word">${word}</span></span>`)
+                .join(' ');
+        }
+
+        function initGsapHeadings(activeTabId) {
+            if (!window.gsap || !window.ScrollTrigger) return;
+            const selectors = [
+                'header h2',
+                `#tab-${activeTabId} h1`,
+                `#tab-${activeTabId} h3`,
+                `#tab-${activeTabId} h4`,
+                'section.bg-gradient-to-r h2',
+                'footer h3',
+                'footer h4'
+            ];
+            document.querySelectorAll(selectors.join(', ')).forEach((heading) => {
+                if (!heading.textContent.trim()) return;
+                splitHeadingIntoWords(heading);
+                const wordEls = heading.querySelectorAll('.gsap-word');
+                if (!wordEls.length) return;
+                gsap.killTweensOf(wordEls);
+                gsap.fromTo(
+                    wordEls,
+                    { y: '110%', opacity: 0 },
+                    {
+                        y: '0%', opacity: 1, duration: 0.55, stagger: 0.07, ease: 'power3.out',
+                        scrollTrigger: { trigger: heading, start: 'top 92%', toggleActions: 'play none none reverse' }
+                    }
+                );
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadKasState();
+            saveKasState();
+            renderUangkasDashboard();
+
+            // Tick otomatis tiap detik langsung dari website
+            setInterval(() => {
+                renderUangkasDashboard();
+            }, 1000);
+
+            animateCardsInTab('beranda');
+            bindMotionInteractions();
+            initGsapHeadings('beranda');
+            applySavedTheme();
+            initParallaxBackground();
+        });
+    </script>
+</body>
+</html>
